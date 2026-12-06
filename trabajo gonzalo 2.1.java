@@ -39,18 +39,18 @@ public class FacturacionTienda {
 
         double descuentoEstudiante = 0.10;
         double descuentoJubilado = 0.15;
-        double descuentoexclusivo = 0.20
+         double descuentoexclusivo=0.20;
         double recargoEnvio = 4.95;
         double iva = 0.21;
+        
 
-        if (tipoCliente == 1) {
-            subtotal = subtotal - (subtotal * descuentoEstudiante);
-        } else if (tipoCliente == 2) {
-            subtotal = subtotal - (subtotal * descuentoJubilado);
-        } else if (tipoCliente == 3) {
-            subtotal = subtotal - (subtotal * descuentoexclusivo);
-        }
-
+      if (tipoCliente == 1) {
+    subtotal = subtotal - (subtotal * descuentoEstudiante);
+} else if (tipoCliente == 2) {
+    subtotal = subtotal - (subtotal * descuentoJubilado);
+} else if (tipoCliente == 3) {
+    subtotal = subtotal - (subtotal * descuentoexclusivo);
+}
         if (conEnvio) {
             subtotal = subtotal + recargoEnvio;
         }
