@@ -1,5 +1,5 @@
 
-public class FacturacionTienda {
+public class trabajo {
 
     public static void main(String[] args) {
         // Prueba de funcionamiento:
@@ -8,23 +8,26 @@ public class FacturacionTienda {
         System.out.println("Importe total a pagar: " + resultado);
     }
 
-    public static double calc(double p, int c, int t, boolean e) {
-        double subtotal = p * c;
-
+    public static double calc(double preciobase, int cantidad, int tipocliente, boolean conEnvio) {
+        double subtotal = preciobase * cantidad;
+double descuentoEstudiante = 0.10;
+double descuentoJubilado = 0.15;
+double recargoEnvio = 4.95;
+double iva = 0.21;
         // Descuento según tipo de cliente: 1 = Estudiante (10%), 2 = Jubilado (15%)
-        if (t == 1) {
-            subtotal = subtotal - (subtotal * 0.10);
-        } else if (t == 2) {
-            subtotal = subtotal - (subtotal * 0.15);
+        if (tipocliente == 1) {
+            subtotal = subtotal - (subtotal * descuentoEstudiante);
+        } else if (tipocliente == 2) {
+            subtotal = subtotal - (subtotal * descuentoJubilado);
         }
 
         // Recargo por gastos de envío urgente a domicilio
-        if (e) {
-            subtotal = subtotal + 4.95;
+        if (conEnvio) {
+            subtotal = subtotal + recargoEnvio;
         }
 
         // Impuesto general indirecto (IVA 21%)
-        double total = subtotal * 1.21;
+        double total = subtotal * iva;
 
         return total;
     }
