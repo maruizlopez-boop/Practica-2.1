@@ -8,8 +8,8 @@ public class trabajo {
         System.out.println("Importe total a pagar: " + resultado);
     }
 
-    public static double calc(double preciobase, int cantidad, int tipocliente, boolean conEnvio) {
-        double subtotal = preciobase * cantidad;
+    public static double calc(double preciobase, int cantidades, int tipocliente, boolean conEnvio) {
+        double subtotal = preciobase * cantidades;
 double descuentoEstudiante = 0.10;
 double descuentoJubilado = 0.15;
 double recargoEnvio = 4.95;
