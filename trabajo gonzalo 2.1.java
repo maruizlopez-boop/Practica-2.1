@@ -1,35 +1,57 @@
+/**
+ * Aplicación de facturación para una tienda.
+ * Calcula el importe final de una compra aplicando descuentos,
+ * gastos de envío e impuestos.
+ *
+ * @author Gonzalo
+ * @version 1.0
+ */
+public class FacturacionTienda {
 
-public class trabajo {
-
+    /**
+     * Método principal de ejecución.
+     *
+     * @param args argumentos de la línea de comandos
+     */
     public static void main(String[] args) {
-        // Prueba de funcionamiento:
-        // precioBase = 100.0, unidades = 2, tipoCliente = 1 (estudiante), conEnvio = true
+
         double resultado = calc(100.0, 2, 1, true);
+
         System.out.println("Importe total a pagar: " + resultado);
     }
 
-    public static double calc(double preciobase, int cantidades, int tipocliente, boolean conEnvio) {
-        double subtotal = preciobase * cantidades;
-double descuentoEstudiante = 0.10;
-double descuentoJubilado = 0.15;
-double recargoEnvio = 4.95;
-double iva = 0.21;
-        // Descuento según tipo de cliente: 1 = Estudiante (10%), 2 = Jubilado (15%)
-        if (tipocliente == 1) {
+    /**
+     * Calcula el importe final de una compra.
+     *
+     * @param precioBase precio unitario del producto
+     * @param cantidad número de unidades compradas
+     * @param tipoCliente tipo de cliente
+     *                     (1 = Estudiante, 2 = Jubilado)
+     * @param conEnvio indica si se aplica envío urgente
+     * @return importe total con descuentos, envío e IVA
+     */
+    public static double calc(double precioBase,
+                              int cantidad,
+                              int tipoCliente,
+                              boolean conEnvio) {
+
+        double subtotal = precioBase * cantidad;
+
+        double descuentoEstudiante = 0.10;
+        double descuentoJubilado = 0.15;
+        double recargoEnvio = 4.95;
+        double iva = 0.21;
+
+        if (tipoCliente == 1) {
             subtotal = subtotal - (subtotal * descuentoEstudiante);
-        } else if (tipocliente == 2) {
+        } else if (tipoCliente == 2) {
             subtotal = subtotal - (subtotal * descuentoJubilado);
         }
 
-        // Recargo por gastos de envío urgente a domicilio
         if (conEnvio) {
             subtotal = subtotal + recargoEnvio;
         }
 
-        // Impuesto general indirecto (IVA 21%)
-        double total = subtotal * iva;
-
-        return total;
+        return subtotal * (1 + iva);
     }
 }
-
